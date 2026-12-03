@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annas Tech Store | Products</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <main class="products-page">
+        <header class="products-header">
+            <div>
+                <h1>Annas Tech Store</h1>
+                <p>Explore our tech accessories</p>
+            </div>
+
+            <a href="{{ url_for('home') }}">AI Chat Assistant</a>
+        </header>
+
+        <h2>Our Products</h2>
+
+        {% if products %}
+            <div class="products-grid">
+
+                {% for product in products %}
+                    <article class="product-card">
+
+                        {% if product.image_url %}
+                            <img
+                                src="{{ product.image_url }}"
+                                alt="{{ product.name }}"
+                            >
+                        {% else %}
+                            <div class="no-product-image">
+                                No Image Available
+                            </div>
+                        {% endif %}
+
+                        <div class="product-details">
+                            <p class="product-category">
+                                {{ product.category }}
+                            </p>
+
+                            <h3>{{ product.name }}</h3>
+
+                            <p>{{ product.description }}</p>
+
+                            <strong class="product-price">
+                                Rs. {{ "%.2f"|format(product.price) }}
+                            </strong>
+
+                            {% if product.stock > 0 %}
+                                <p class="in-stock">
+                                    In Stock: {{ product.stock }}
+                                </p>
+                            {% else %}
+                                <p class="out-stock">Out of Stock</p>
+                            {% endif %}
+                        </div>
+
+                    </article>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <p>No products available right now.</p>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

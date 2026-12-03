@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Annas AI | Customer Support</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">A</div>
+                <div>
+                    <h2>Annas AI</h2>
+                    <p>Customer Support</p>
+                </div>
+            </div>
+
+            <button class="new-chat-btn" id="new-chat-button">
+                <span>＋</span>
+                New Chat
+            </button>
+
+            <div class="sidebar-heading">WORKSPACE</div>
+
+            <div class="sidebar-item active">
+                <span>✦</span>
+                AI Assistant
+            </div>
+            
+            <a href="{{ url_for('products_page') }}"
+            class="sidebar-item"
+            style="text-decoration:none;">
+                Our Products
+            </a>
+
+            <div class="sidebar-heading recent-heading">
+                RECENT CONVERSATIONS
+            </div>
+
+            <div id="conversation-list" class="conversation-list">
+                <p class="empty-conversations">
+                    Your conversations will appear here.
+                </p>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="store-avatar">A</div>
+                <div class="store-details">
+                    <strong>Annas Tech Store</strong>
+                    <p>Customer Support</p>
+                </div>
+                <span class="online-dot"></span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="mobile-brand">
+                    <div class="brand-logo">A</div>
+                    <strong>Annas AI</strong>
+                </div>
+
+                <div class="assistant-title">
+                    <span class="assistant-icon">✦</span>
+                    <div>
+                        <h3>AI Support Assistant</h3>
+                        <p>
+                            <span class="online-dot"></span>
+                            Ready to help
+                        </p>
+                    </div>
+                </div>
+
+                <button
+                    class="clear-chat-btn"
+                    id="clear-chat-button"
+                    type="button"
+                >
+                    Clear chat
+                </button>
+            </header>
+
+            <!-- Chat Area -->
+            <section class="chat-area" id="chat-area">
+
+                <div class="welcome-screen" id="welcome">
+                    <div class="welcome-icon">
+                        <span>✦</span>
+                    </div>
+
+                    <p class="eyebrow">ANNAS TECH STORE</p>
+
+                    <h1>
+                        How can I help<br>
+                        <span>you today?</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Ask me about our products, shipping, returns,
+                        or business hours. I'm here to help.
+                    </p>
+
+                    <div class="suggestion-grid">
+
+                        <button
+                            class="suggestion-card"
+                            data-question="Which products do you sell?"
+                            type="button"
+                        >
+                            <span class="suggestion-icon purple">◇</span>
+                            <span class="suggestion-text">
+                                <strong>Our products</strong>
+                                <small>Explore our tech accessories</small>
+                            </span>
+                            <span class="card-arrow">↗</span>
+                        </button>
+
+                        <button
+                            class="suggestion-card"
+                            data-question="How long does shipping take?"
+                            type="button"
+                        >
+                            <span class="suggestion-icon blue">⇢</span>
+                            <span class="suggestion-text">
+                                <strong>Shipping & delivery</strong>
+                                <small>Learn about delivery times</small>
+                            </span>
+                            <span class="card-arrow">↗</span>
+                        </button>
+
+                        <button
+                            class="suggestion-card"
+                            data-question="What is your return policy?"
+                            type="button"
+                        >
+                            <span class="suggestion-icon pink">↺</span>
+                            <span class="suggestion-text">
+                                <strong>Returns & refunds</strong>
+                                <small>Understand our return policy</small>
+                            </span>
+                            <span class="card-arrow">↗</span>
+                        </button>
+
+                        <button
+                            class="suggestion-card"
+                            data-question="What are your business hours?"
+                            type="button"
+                        >
+                            <span class="suggestion-icon gold">◷</span>
+                            <span class="suggestion-text">
+                                <strong>Store hours</strong>
+                                <small>When are we open?</small>
+                            </span>
+                            <span class="card-arrow">↗</span>
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="messages" id="messages"></div>
+
+                <div class="typing-indicator" id="typing" hidden>
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <p>AI assistant is thinking...</p>
+                </div>
+
+            </section>
+
+            <!-- Message Composer -->
+            <footer class="composer-section">
+                <form id="chat-form" class="composer">
+                    <input
+                        type="text"
+                        id="message-input"
+                        placeholder="Ask me anything about our store..."
+                        maxlength="2000"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button
+                        id="send-button"
+                        type="submit"
+                        aria-label="Send message"
+                    >
+                        ↑
+                    </button>
+                </form>
+
+                <p class="composer-note">
+                    ✦ Powered by AI · Responses are based on store information
+                </p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annas Tech Store | Admin Dashboard</title>
+</head>
+<body>
+
+    <h1>Annas Tech Store - Admin Dashboard</h1>
+
+    <a href="{{ url_for('admin_logout') }}">Logout</a>
+
+    <hr>
+
+    <h2>Add New Product</h2>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <input type="text" name="name"
+               placeholder="Product Name" required>
+        <br><br>
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Keyboard">Keyboard</option>
+            <option value="Mouse">Mouse</option>
+            <option value="Headphones">Headphones</option>
+            <option value="Laptop Stand">Laptop Stand</option>
+        </select>
+        <br><br>
+
+        <textarea name="description"
+                  placeholder="Product Description"></textarea>
+        <br><br>
+
+        <input type="number" name="price"
+               placeholder="Price" min="0" step="0.01" required>
+        <br><br>
+
+        <input type="number" name="stock"
+               placeholder="Available Stock" min="0" required>
+        <br><br>
+
+        <input type="url" name="image_url"
+               placeholder="Product Image URL">
+        <br><br>
+
+        <button type="submit">Add Product</button>
+
+    </form>
+
+    <hr>
+
+    <h2>All Products</h2>
+
+
+       
+{% for product in products %}
+    <div style="border:1px solid #ccc; padding:15px; margin:15px 0;">
+
+        <h3>{{ product.name }}</h3>
+
+        <form method="POST"
+              action="{{ url_for('edit_product_route', product_id=product.id) }}">
+
+            <input type="text" name="name"
+                   value="{{ product.name }}" required>
+
+            <br><br>
+
+            <select name="category" required>
+                <option value="Keyboard"
+                    {% if product.category == "Keyboard" %}selected{% endif %}>
+                    Keyboard
+                </option>
+                <option value="Mouse"
+                    {% if product.category == "Mouse" %}selected{% endif %}>
+                    Mouse
+                </option>
+                <option value="Headphones"
+                    {% if product.category == "Headphones" %}selected{% endif %}>
+                    Headphones
+                </option>
+                <option value="Laptop Stand"
+                    {% if product.category == "Laptop Stand" %}selected{% endif %}>
+                    Laptop Stand
+                </option>
+            </select>
+
+            <br><br>
+
+            <textarea name="description">{{ product.description }}</textarea>
+
+            <br><br>
+
+            <input type="number" name="price"
+                   value="{{ product.price }}" min="0" step="0.01" required>
+
+            <br><br>
+
+            <input type="number" name="stock"
+                   value="{{ product.stock }}" min="0" required>
+
+            <br><br>
+
+            <input type="url" name="image_url"
+                   value="{{ product.image_url }}"
+                   placeholder="Image URL">
+
+            <br><br>
+
+            <button type="submit">Update Product</button>
+        </form>
+
+        <form method="POST"
+              action="{{ url_for('delete_product_route', product_id=product.id) }}"
+              onsubmit="return confirm('Delete this product?');">
+
+            <button type="submit">Delete Product</button>
+        </form>
+
+    </div>
+{% endfor %}
+
+
+</body>
+</html>
